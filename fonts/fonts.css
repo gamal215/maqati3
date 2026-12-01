@@ -1,0 +1,4 @@
+@font-face { font-family: 'Amiri'; font-weight: 400; font-display: swap; src: url(amiri.woff2) format('woff2'); }
+@font-face { font-family: 'Amiri Quran'; font-weight: 400; font-display: swap; src: url(amiri-quran.woff2) format('woff2'); }
+@font-face { font-family: 'Noto Naskh Arabic'; font-weight: 400; font-display: swap; src: url(noto-naskh.woff2) format('woff2'); }
+:root { --font: 'Amiri', 'Noto Naskh Arabic', serif; }
