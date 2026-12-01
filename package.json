@@ -1,0 +1,13 @@
+{
+  "name": "maqati3",
+  "version": "0.1.0",
+  "description": "مقاطع — تقطيع الكلمات العربية المشكولة إلى مقاطع قصيرة وطويلة ومغلقة، مع تدريبات، يعمل دون اتصال",
+  "type": "module",
+  "main": "./dist/maqati3.js",
+  "files": ["fonts", "dist", "src", "test", "demo", "README.md", "LICENSE", "NOTICE", "CITATION.cff"],
+  "scripts": { "test": "node test/test.mjs && node test/heldout.mjs && node test/heldout2.mjs" },
+  "keywords": ["arabic", "syllables", "education", "elementary", "offline"],
+  "author": "جمال أيمن",
+  "license": "Apache-2.0",
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
