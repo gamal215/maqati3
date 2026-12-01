@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مقاطع — تقطيع الكلمات المشكولة مع التعليل</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<style>
+  :root { --ink:#23201d; --soft:#6b645c; --line:#e5dfd7; --bg:#fbfaf7; --accent:#2f6b6b; --chip:#eef5f5;
+    --q:#e8f3e6; --l:#e3edf8; --m:#fbefd9; --lm:#f3e4ee; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); line-height:1.9; font-size:1.1rem; }
+  main { max-width:940px; margin:0 auto; padding:36px 24px 80px; }
+  h1 { font-size:2.1rem; margin:0 0 4px; } h2 { font-size:1.4rem; margin:0 0 10px; }
+  .sub { color:var(--soft); margin:0 0 20px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:20px; }
+  .row { display:flex; flex-wrap:wrap; gap:14px; align-items:flex-end; }
+  label { display:block; font-size:.85rem; color:var(--soft); margin-bottom:4px; }
+  input,select { font:inherit; font-size:1.15rem; padding:6px 10px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); }
+  input.wide { min-width:340px; }
+  button { font:inherit; font-size:1.05rem; padding:8px 20px; border-radius:9px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); }
+  .words { display:flex; flex-wrap:wrap; gap:14px; }
+  .w { cursor:pointer; padding:6px 8px; border-radius:12px; border:2px solid transparent; }
+  .w.sel { border-color:var(--accent); background:#f6fafa; }
+  .syls { display:flex; gap:4px; }
+  .s { border-radius:9px; padding:2px 14px; font-size:2rem; text-align:center; border:1px solid rgba(0,0,0,.08); }
+  .q { background:var(--q); } .l { background:var(--l); } .m { background:var(--m); } .lm { background:var(--lm); }
+  .lab { text-align:center; font-size:.78rem; color:var(--soft); }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; font-size:.95rem; }
+  .legend span { border-radius:9px; padding:1px 12px; border:1px solid rgba(0,0,0,.08); }
+  .sum { display:flex; gap:18px; flex-wrap:wrap; color:var(--soft); margin:6px 0 14px; }
+  .sum b { color:var(--ink); }
+  .card { border:1px solid var(--line); border-radius:12px; padding:10px 16px; margin-bottom:10px; display:flex; gap:16px; align-items:flex-start; }
+  .card .s { font-size:2rem; min-width:90px; flex:none; }
+  .card ul { margin:0; padding:0 18px 0 0; font-size:1rem; }
+  .card li { margin-bottom:2px; }
+  .tag { font-size:.75rem; background:var(--chip); color:var(--accent); border-radius:8px; padding:0 8px; margin-inline-start:6px; text-decoration:none; white-space:nowrap; }
+  .item { border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:10px; background:#fff; }
+  .item .q1 { color:var(--soft); font-size:1rem; } .item .body { font-size:1.8rem; }
+  .choices { display:flex; gap:10px; flex-wrap:wrap; } .ch { background:var(--chip); border-radius:9px; padding:2px 14px; font-size:1.1rem; }
+  .key { border-top:1px dashed var(--line); margin-top:8px; padding-top:6px; color:#8a5a00; font-size:1rem; }
+  .whyk { color:var(--soft); font-size:.92rem; }
+  details { border-top:1px solid var(--line); padding:8px 0; } summary { cursor:pointer; font-size:1.1rem; }
+  details p { margin:6px 0; } .ex { color:var(--soft); font-size:.95rem; }
+  .bank span { display:inline-block; margin:3px; padding:0 12px; border-radius:9px; border:1px solid var(--line); cursor:pointer; background:#fff; }
+  .meta { color:var(--soft); font-size:.9rem; }
+  @media print { .noprint { display:none; } body { background:#fff; } }
+</style>
+<main>
+  <div class="top">
+    <div><h1>مقاطع</h1>
+    <p class="sub">اكتب كلمة أو جملة مشكولة فتُقطَّع إلى مقاطع ملوّنة، ثم اضغط أي كلمة لترى <b>لماذا</b> كل مقطع من نوعه والقاعدة المنطبقة. يعمل في الصفحة بلا خادم ودون اتصال.</p></div>
+    <div class="noprint"><label for="fontpick">الخط</label><select id="fontpick"></select></div>
+  </div>
+
+  <div class="panel noprint">
+    <div class="row">
+      <div><label>الكلمة أو الجملة المشكولة</label><input class="wide" id="txt" value="الشَّمْسُ مُشْرِقَةٌ فِي السَّمَاءِ"></div>
+      <button id="cut">قطِّع</button>
+      <div><label>من بنك الكلمات</label><select id="cat"></select></div>
+    </div>
+    <div id="bank" class="bank" style="margin-top:8px"></div>
+    <div id="cuts" style="margin-top:14px"></div>
+    <div class="legend">
+      <span class="q">قصير: حرف + حركة</span><span class="l">طويل: + حرف مد</span>
+      <span class="m">مغلق: + حرف ساكن</span><span class="lm">طويل مغلق</span>
+    </div>
+  </div>
+
+  <div class="panel" id="detail"></div>
+
+  <div class="panel noprint">
+    <h2>تدريبات</h2>
+    <div class="row">
+      <div><label>نوع التدريب</label>
+        <select id="type"><option value="mixed">مختلط</option><option value="count">كم مقطعًا؟</option><option value="kind">نوع المقطع</option><option value="pattern">نمط المقاطع</option><option value="split">قطّع الكلمة</option></select></div>
+      <div><label>العدد</label><input id="count" type="number" value="6" min="1" max="20" style="width:90px"></div>
+      <div><label>المستوى</label><select id="level"><option value="1">١</option><option value="2">٢</option><option value="3" selected>٣</option></select></div>
+      <div><label>البذرة</label><input id="seed" type="number" value="1" min="0" style="width:90px"></div>
+      <button id="go">أنشئ التدريبات</button>
+      <button id="keybtn" class="ghost">إظهار المفتاح والتعليل</button>
+    </div>
+  </div>
+  <div id="out"></div>
+
+  <div class="panel" id="book"><h2>كتيّب القواعد</h2><div id="rules"></div></div>
+
+  <p class="meta noprint">معاملات الرابط:</p>
+  <code dir="ltr" class="noprint" style="display:block;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 12px">?txt=...&sel=0&type=mixed&count=6&level=3&seed=1&key=1&auto=1&font=0</code>
+</main>
+<script src="../dist/maqati3.js"></script>
+<script src="../fonts/picker.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const M = Maqati3, NAME = M.TYPE_NAME;
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;' }[c]));
+const ruleName = (id) => (M.RULE_BY_ID[id] || {}).name || id;
+let sel = 0, words = [];
+const sylHTML = (word) => `<div class="syls">${M.syllabify(word).map((s) => `<div><div class="s ${s.type}">${esc(s.text)}</div><div class="lab">${NAME[s.type]}</div></div>`).join('')}</div>`;
+function cut() {
+  words = $('txt').value.split(/\s+/).filter((t) => /[؀-ۿ]/.test(t));
+  if (sel >= words.length) sel = 0;
+  $('cuts').innerHTML = `<div class="words">${words.map((w, i) => `<div class="w ${i === sel ? 'sel' : ''}" data-i="${i}">${sylHTML(w)}</div>`).join('')}</div>`;
+  document.querySelectorAll('.w').forEach((e) => e.onclick = () => { sel = +e.dataset.i; cut(); });
+  detail();
+}
+function detail() {
+  const w = words[sel]; if (!w) { $('detail').innerHTML = ''; return; }
+  const e = M.explain(w);
+  $('detail').innerHTML = `<h2>لماذا هذا التقطيع؟ <span style="font-size:1.6rem">${esc(w)}</span></h2>
+    <div class="sum"><span>عدد المقاطع: <b>${e.count.toLocaleString("ar-EG")}</b></span><span>النمط: <b>${e.patternNames}</b></span><span>الوزن الكلي: <b>${e.weight.toLocaleString("ar-EG")}</b></span></div>` +
+    e.syllables.map((s, k) => `<div class="card"><div class="s ${s.type}">${esc(s.text)}<div class="lab">${k + 1}. ${NAME[s.type]}</div></div>
+      <ul>${s.why.map((y) => `<li>${esc(y.text)} <a class="tag" href="#r-${y.rule}">${esc(ruleName(y.rule))}</a></li>`).join('')}</ul></div>`).join('');
+}
+let showKey = false, result = null;
+function render() {
+  $('out').innerHTML = '';
+  (result || []).forEach((e, i) => {
+    const d = document.createElement('div'); d.className = 'item';
+    let h = `<div class="q1">${i + 1}. ${e.prompt}</div>`;
+    if (e.type === 'count' || e.type === 'pattern') h += `<div class="body">${esc(e.word)}</div><div class="choices">${e.choices.map((c) => `<span class="ch">${c}</span>`).join('')}</div>`;
+    else if (e.type === 'kind') h += `<div class="body" style="display:flex;gap:4px">${e.syllables.map((s, k) => `<span style="${k === e.target ? 'background:var(--chip);outline:3px solid var(--accent);' : ''}border-radius:9px;padding:0 8px">${esc(s)}</span>`).join('')}</div><div class="choices">${e.choices.map((c) => `<span class="ch">${c}</span>`).join('')}</div>`;
+    else h += `<div class="body">${esc(e.word)}</div>`;
+    if (showKey) h += `<div class="key">${e.type === 'count' || e.type === 'kind' ? 'الجواب: ' + e.choices[e.answer] + ' — ' : ''}${esc(e.key)}${e.why ? `<div class="whyk">التعليل: ${esc(e.why)}</div>` : ''}</div>`;
+    d.innerHTML = h; $('out').appendChild(d);
+  });
+  $('keybtn').textContent = showKey ? 'إخفاء المفتاح والتعليل' : 'إظهار المفتاح والتعليل';
+}
+function build() { result = M.generate({ type: $('type').value, count: +$('count').value, level: +$('level').value, seed: +$('seed').value }); render(); }
+$('cut').onclick = () => { sel = 0; cut(); }; $('go').onclick = build;
+$('keybtn').onclick = () => { showKey = !showKey; render(); };
+$('cat').innerHTML = Object.entries(M.CATEGORIES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+function bank() {
+  $('bank').innerHTML = M.WORDS.filter((x) => x.cat === $('cat').value).map((x) => `<span data-w="${esc(x.w)}">${esc(x.w)}</span>`).join('');
+  $('bank').querySelectorAll('span').forEach((e) => e.onclick = () => { $('txt').value = e.dataset.w; sel = 0; cut(); });
+}
+$('cat').onchange = bank; bank();
+$('rules').innerHTML = M.RULES.map((r) => `<details id="${r.id}"><summary>${esc(r.name)}</summary><p>${esc(r.card)}</p><p class="ex">${r.examples.map(esc).join(' • ')}</p></details>`).join('');
+addEventListener('hashchange', () => { const e = document.getElementById(location.hash.slice(3) ? 'r-' + location.hash.slice(3) : ''); });
+document.querySelectorAll('a.tag').forEach(() => {});
+const q = new URLSearchParams(location.search);
+for (const k of ['txt', 'type', 'count', 'level', 'seed']) if (q.get(k)) $(k).value = q.get(k);
+if (q.get('sel')) sel = +q.get('sel');
+if (q.get('key') === '1') showKey = true;
+cut();
+if (q.get('auto') === '1') build();
+</script>
