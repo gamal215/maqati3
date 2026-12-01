@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "maqati3 — تقطيع الكلمات إلى مقاطع"
+message: "If you use this software, please cite it as below."
+type: software
+version: 0.1.0
+date-released: "2026-12-01"
+repository-code: "https://github.com/gamal215/maqati3"
+license: Apache-2.0
+authors:
+  - given-names: "Gamal"
+    family-names: "Ayman"
+    orcid: "https://orcid.org/0009-0009-6853-7174"
