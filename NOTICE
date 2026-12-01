@@ -1,0 +1,9 @@
+maqati3
+Copyright 2026 جمال أيمن (Gamal Ayman)
+
+هذه الأداة من تطوير جمال أيمن. بنك الجمل من أداة «أعرب» للمؤلف نفسه.
+
+الخطوط المجمّعة في fonts/ ليست جزءًا من الرخصة Apache-2.0 للشيفرة، بل تحت SIL Open Font License 1.1:
+- Amiri و Amiri Quran: Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri)
+- Noto Naskh Arabic: Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+نسخ woff2 من حزم @fontsource (إصدار 5.3.0). نص الرخصة في fonts/OFL.txt.
