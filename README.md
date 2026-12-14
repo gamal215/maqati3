@@ -1,5 +1,8 @@
 # مقاطع (maqati3)
 
+![Arabic syllable splitter for voweled words in JavaScript, with a reason and rule for each syllable. Offline demo, no dependencies. — نسخة تجريبية](assets/screenshot.png)
+
+
 تقطيع الكلمات العربية المشكولة إلى مقاطع صوتية **مع تعليل كل مقطع**، بالقواعد، بلا خادم وبلا اتصال.
 
 - اكتب كلمة أو جملة مشكولة فتظهر مقاطعها ملوّنة حسب النوع، والاسم مكتوب تحت كل مقطع (فلا يعتمد الفهم على اللون وحده).
